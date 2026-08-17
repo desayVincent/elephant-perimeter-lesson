@@ -103,7 +103,7 @@ export function LessonPage() {
                 : step === "skip"
                   ? "虚线圈住的是内部花纹，不量"
                   : step === "why"
-                    ? "四种竖线：橙 / 蓝 / 绿 / 紫"
+                    ? "蓝=身子B，橙=鼻子N，绿=腿L，紫=尾巴T"
                     : "照片就是原题里的象"}
             </p>
           </div>
@@ -286,7 +286,11 @@ function StepFive() {
         </li>
       </ol>
       <p className="rounded-md bg-paper-deep/60 px-3 py-2 text-ink">
-        周长 = <strong>2 × (W + P + F + L + T)</strong>
+        量这 5 条就够算出周长。
+        <br />
+        <span className="text-sm text-ink-soft">
+          但图上只有一条 P，没有另一条一样长的。下一步看真正和谁配对。
+        </span>
       </p>
     </Card>
   );
@@ -294,43 +298,56 @@ function StepFive() {
 
 function StepWhy() {
   return (
-    <Card icon={<Lightbulb className="size-5" />} title="为什么不是 3 条">
+    <Card icon={<Lightbulb className="size-5" />} title="P 没有另一条一样长的">
       <p>
-        以前如果把鼻子当成第三条腿，竖线会写成 2B+6L。可是
-        <strong className="text-ink">鼻子比腿短，尾巴也比腿短</strong>
-        ，不能和腿高混在一起。
+        左边从头顶到鼻尖是 <strong className="text-ink">P</strong>
+        ，整张图只有这一条。不能写成「2P 成对」。
       </p>
-      <p>左边图上的竖线分成 4 种颜色，请数：</p>
+      <p>要把 P 和 F 拆开，才能看到谁和谁一样长：</p>
+      <p className="rounded-md bg-clay-soft px-3 py-2 text-ink">
+        P = 头高 + 鼻子 N
+        <br />
+        F = 胸口 + 腿高 L
+        <br />
+        头高 + 胸口 = 身子高 B
+      </p>
+      <p>左边图按真正成对的部位涂色，请数：</p>
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          <strong className="text-clay">橙色</strong>
-          ：左边头+鼻一整条，加上鼻子右侧，成对出现。
+          <strong className="text-clay">橙色 2 段 N</strong>
+          ：鼻子左边、鼻子右边，一样长。
         </li>
         <li>
-          <strong className="text-sky">蓝色</strong>
-          ：下巴到前脚，身体右侧（尾巴腋下到肚皮）和它配对。
+          <strong className="text-leaf">绿色 4 段 L</strong>
+          ：两只脚，每只都是下去再上来。
         </li>
         <li>
-          <strong className="text-leaf">绿色</strong>
-          ：两只脚的内侧、外侧，按腿高来回。
+          <strong className="text-plum">紫色 2 段 T</strong>
+          ：尾巴内侧，和尾巴外侧多垂下来的那截，一样长。
         </li>
         <li>
-          <strong className="text-plum">紫色</strong>
-          ：尾巴外侧一整条，减去和身体重叠的部分，剩下内侧那截 T，成对出现。
+          <strong className="text-sky">蓝色拼成 2 段 B</strong>
+          ：左边「头 + 胸口」，右边「尾巴贴着身体的上半截 + 腋下到肚皮」，两边都等于身子高。
         </li>
       </ul>
       <p className="rounded-md bg-paper-deep/60 px-3 py-2 text-ink">
-        所有横线 = 2W
+        竖线总和 = 2B + 4L + 2N + 2T
         <br />
-        所有竖线 = 2P + 2F + 2L + 2T
+        横线总和 = 2W
         <br />
-        周长 = 2(W + P + F + L + T)
+        周长 = 2W + 2B + 4L + 2N + 2T
       </p>
       <p>
-        少量鼻子，就不知道鼻子比身体多垂下来多少；少量尾巴，就不知道尾巴自己多出一截。所以大轮廓最少要 5 条。
+        把拆开的式子代回去：
+        <strong className="text-ink"> P + F = B + N + L</strong>，
+        所以
       </p>
-      <p className="text-sm text-muted">
-        脚底两个小小的缺口如果也算进周长，每种缺口深度还要再量一次。这页先把鼻子和尾巴讲清楚。
+      <p className="rounded-md bg-leaf-soft px-3 py-2 text-ink">
+        2(W + P + F + L + T) = 2W + 2B + 4L + 2N + 2T
+      </p>
+      <p>
+        右边才是配对。左边的 2P 只是把「头+鼻」捆在一起写，
+        <strong className="text-ink">不是图上有两条 P</strong>。
       </p>
     </Card>
   );
@@ -380,6 +397,9 @@ function StepTry({
         <p className="rounded-md bg-ink px-3 py-3 text-card">
           2 × ({w} + {p} + {f} + {l} + {t}) ={" "}
           <strong className="text-xl tabular-nums">{perimeter}</strong>
+          <span className="mt-1 block text-sm text-card/70">
+            这是用组合尺算。配对写法是 2W+2B+4L+2N+2T，两个式子相等。
+          </span>
         </p>
       </Card>
 

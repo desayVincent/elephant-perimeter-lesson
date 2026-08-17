@@ -114,22 +114,25 @@ const FIVES = [
 ] as const;
 
 const VERTICALS = {
-  orange: [
-    { x1: PT.left, y1: PT.top, x2: PT.left, y2: PT.trunkTip },
+  nose: [
+    { x1: PT.left, y1: PT.chin, x2: PT.left, y2: PT.trunkTip },
     { x1: PT.trunkR, y1: PT.chin, x2: PT.trunkR, y2: PT.trunkTip },
   ],
-  sky: [
-    { x1: PT.frontL, y1: PT.chin, x2: PT.frontL, y2: PT.foot },
+  body: [
+    { x1: PT.left, y1: PT.top, x2: PT.left, y2: PT.chin },
+    { x1: PT.frontL, y1: PT.chin, x2: PT.frontL, y2: PT.belly },
+    { x1: PT.tailR, y1: PT.top, x2: PT.tailR, y2: PT.tailArm },
     { x1: PT.bodyR, y1: PT.tailArm, x2: PT.bodyR, y2: PT.belly },
   ],
-  leaf: [
+  legs: [
+    { x1: PT.frontL, y1: PT.belly, x2: PT.frontL, y2: PT.foot },
     { x1: PT.frontR, y1: PT.belly, x2: PT.frontR, y2: PT.foot },
     { x1: PT.rearL, y1: PT.belly, x2: PT.rearL, y2: PT.foot },
     { x1: PT.bodyR, y1: PT.belly, x2: PT.bodyR, y2: PT.foot },
   ],
-  plum: [
+  tail: [
     { x1: PT.tailL, y1: PT.tailArm, x2: PT.tailL, y2: PT.tailTip },
-    { x1: PT.tailR, y1: PT.top, x2: PT.tailR, y2: PT.tailTip },
+    { x1: PT.tailR, y1: PT.tailArm, x2: PT.tailR, y2: PT.tailTip },
   ],
 };
 
@@ -243,29 +246,32 @@ export function ElephantFigure({
 
       {showVerts ? (
         <>
-          {VERTICALS.orange.map((s, i) => (
-            <line key={`o${i}`} {...s} stroke="#c24f1f" strokeWidth="3.2" strokeLinecap="round" />
+          {VERTICALS.body.map((s, i) => (
+            <line key={`b${i}`} {...s} stroke="#2d5f7c" strokeWidth="3.2" strokeLinecap="round" />
           ))}
-          {VERTICALS.sky.map((s, i) => (
-            <line key={`s${i}`} {...s} stroke="#2d5f7c" strokeWidth="3.2" strokeLinecap="round" />
+          {VERTICALS.nose.map((s, i) => (
+            <line key={`n${i}`} {...s} stroke="#c24f1f" strokeWidth="3.2" strokeLinecap="round" />
           ))}
-          {VERTICALS.leaf.map((s, i) => (
+          {VERTICALS.legs.map((s, i) => (
             <line key={`l${i}`} {...s} stroke="#2b6a48" strokeWidth="3.2" strokeLinecap="round" />
           ))}
-          {VERTICALS.plum.map((s, i) => (
-            <line key={`p${i}`} {...s} stroke="#7a3ea1" strokeWidth="3.2" strokeLinecap="round" />
+          {VERTICALS.tail.map((s, i) => (
+            <line key={`t${i}`} {...s} stroke="#7a3ea1" strokeWidth="3.2" strokeLinecap="round" />
           ))}
-          <Label x={1} y={56} fill="#c24f1f">
-            P 和鼻子
+          <Label x={1} y={36} fill="#2d5f7c">
+            头
           </Label>
-          <Label x={28} y={92} fill="#2d5f7c">
-            下巴到脚
+          <Label x={1} y={84} fill="#c24f1f">
+            鼻 N
           </Label>
-          <Label x={88} y={112} fill="#2b6a48">
-            腿
+          <Label x={28} y={72} fill="#2d5f7c">
+            胸口
           </Label>
-          <Label x={168} y={22} fill="#7a3ea1">
-            尾巴
+          <Label x={80} y={112} fill="#2b6a48">
+            4 段腿 L
+          </Label>
+          <Label x={168} y={62} fill="#7a3ea1">
+            2 段尾 T
           </Label>
         </>
       ) : null}
